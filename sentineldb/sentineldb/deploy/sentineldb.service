@@ -1,0 +1,16 @@
+[Unit]
+Description=SentinelDB
+After=network.target
+
+[Service]
+EnvironmentFile=/etc/sentineldb.env
+ExecStart=/usr/local/bin/sentineldb --data /var/lib/sentineldb serve
+DynamicUser=yes
+StateDirectory=sentineldb
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
